@@ -1,8 +1,0 @@
-protocol,accuracy,perplexity
-geo_native,0.147546,15.645283
-integrated_native,0.465141,5.519456
-esm_reconstructed,0.325403,9.048904
-integrated_reconstructed,0.335329,8.569026
-t99_integrated,0.140272,16.327492
-t499_integrated,0.115079,17.213871
-t999_integrated,0.115997,17.514472

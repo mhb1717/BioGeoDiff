@@ -1,5 +1,0 @@
-model,reference,accuracy_delta_pp,delta_ci_low,delta_ci_high,ce_delta,ce_delta_ci_low,ce_delta_ci_high,ppl_ratio
-integrated_native,esm_native,-0.054954,-0.115976,0.007957,0.005348,0.004634,0.006018,1.005362
-integrated_reconstructed,esm_reconstructed,0.992662,0.916040,1.072159,-0.054489,-0.056332,-0.052904,0.946968
-esm_reconstructed,esm_native,-14.028779,-14.344913,-13.713220,0.499712,0.491140,0.509013,1.648246
-integrated_reconstructed,integrated_native,-12.981163,-13.310747,-12.670600,0.439875,0.430279,0.449676,1.552513
