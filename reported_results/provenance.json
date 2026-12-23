@@ -1,0 +1,17 @@
+{
+  "source_notebook_sha256": "101753418ce84cbf78f92e24b0243d3254a1e3b4e545d554eda1a7e9a3b028d3",
+  "checkpoint_sha256": "67e14f5c54e8b4f365db52d0b3ad535b6d79ad21cfee22b9d6fe09e2738f3951",
+  "generation_csv_sha256": "b3d1754ade7cf73bb13ce3452b8cf0fbc5008cfec768930b8d866268c4bda66d",
+  "checkpoint_path": "checkpoints/integrated_v6/fdda4a49cef1faecdf89/best_model.pt",
+  "generation_path": "results/step30_integrated/c8224ff512f0740d346b/generated.csv",
+  "base_source_path": "models/generative_v3/39b5aa70e35603f2e9f5/biogeodiff.py",
+  "extracted_base_source_sha256": "31e04415a973016972035a6314f54f6500813f8985ccf7775adaca358971bee8",
+  "geometry_initializer": "checkpoints/generative_v5/3c591fd06180c12c32d5/best_model.pt",
+  "decoder_initializer": "checkpoints/generative_v6/69db58d8982ba75ce3b9/best_model.pt",
+  "test_proteins": 1252,
+  "test_residues": 314810,
+  "train_proteins": 7468,
+  "validation_proteins": 1242,
+  "selected_checkpoint_epoch": 4,
+  "status": "Historical notebook outputs, not a new experiment; weights and data not included."
+}
