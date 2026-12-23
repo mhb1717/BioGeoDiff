@@ -23,22 +23,15 @@ The coordinate diffusion network employs velocity parameterization for structura
 ```text
 BioGeoDiff/
 ├── models/
-│   ├── integrated.py
-│   └── geometry_core.py
 ├── pipeline/
-│   ├── data/
-│   ├── training/
-│   ├── generation/
-│   ├── validation/
-│   ├── properties/
-│   ├── analysis/
-│   └── benchmarks/
 ├── checkpoints/
 ├── notebooks/
 ├── reported_results/
 ├── assets/
 ├── docs/
 ├── tests/
+├── .github/
+├── .gitignore
 ├── checkpoint_manager.py
 ├── requirements.txt
 ├── run.py
