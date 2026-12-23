@@ -1,22 +1,22 @@
 # BioGeoDiff: Integrated Geometric Diffusion for Protein Design
 
-BioGeoDiff is a geometry-aware deep learning framework for joint protein sequence and backbone modeling. The framework integrates equivariant graph neural networks, Transformer-based global feature learning, learnable backbone reconstruction, and a pretrained ESM-IF1 inverse-folding decoder through residual logit fusion.
+BioGeoDiff is a geometry-aware deep learning framework for joint protein sequence and backbone modeling. The framework integrates equivariant graph neural networks, Transformer-based global representation learning, learnable backbone reconstruction, and a pretrained ESM-IF1 inverse-folding decoder through residual logit fusion.
 
-The framework supports protein backbone generation, sequence prediction, geometric refinement, structural assessment, and computational characterization of biophysical properties.
+BioGeoDiff supports protein sequence prediction, backbone generation, geometric refinement, structural validation, and computational characterization of biophysical properties.
 
 ## Model Architecture
 
 ![BioGeoDiff Architecture](assets/architecture.png)
 
-BioGeoDiff consists of five principal components:
+The BioGeoDiff framework comprises five principal components:
 
-- **Embedding and condition encoder:** Encodes amino acid tokens, diffusion timesteps, and available biological property information.
-- **Geometric diffusion network:** Combines EGNN layers and Transformer attention for local and global structural representation learning.
-- **Backbone reconstruction:** Reconstructs backbone nitrogen and carbon atoms from Cα coordinates using learnable local geometric representations.
-- **Inverse-folding decoder:** Incorporates pretrained ESM-IF1 representations for structure-informed sequence prediction.
-- **Residual logit fusion:** Integrates geometric and inverse-folding predictions into final amino acid logits.
+- **Embedding and condition encoder:** Encodes amino acid tokens, diffusion timesteps, and available biological property annotations.
+- **Geometric diffusion network:** Integrates EGNN layers with Transformer-based attention to capture local and global structural relationships.
+- **Learnable backbone reconstruction:** Reconstructs backbone nitrogen and carbon atoms from Cα coordinates using local geometric representations.
+- **Inverse-folding decoder:** Incorporates pretrained ESM-IF1 representations for structure-informed protein sequence prediction.
+- **Residual logit fusion:** Combines geometric and inverse-folding predictions to generate final amino acid logits.
 
-The geometric diffusion network uses velocity parameterization for coordinate denoising.
+The coordinate diffusion network employs velocity parameterization for structural denoising.
 
 ## Repository Structure
 
@@ -47,24 +47,24 @@ BioGeoDiff/
 
 | Directory | Description |
 |---|---|
-| `models/` | Integrated architecture and geometric operators |
-| `pipeline/data/` | Dataset preprocessing and homology-aware partitioning |
+| `models/` | Integrated model architecture and geometric operators |
+| `pipeline/data/` | Dataset preparation and homology-aware partitioning |
 | `pipeline/training/` | Integrated model training |
 | `pipeline/generation/` | Protein sequence and backbone generation |
 | `pipeline/validation/` | Model evaluation and structural validation |
 | `pipeline/properties/` | Biophysical and biological property assessment |
-| `pipeline/analysis/` | Statistical analysis and figure generation |
+| `pipeline/analysis/` | Statistical analysis and visualization |
 | `pipeline/benchmarks/` | Comparative benchmark utilities |
-| `checkpoints/` | Trained checkpoint organization and verification |
+| `checkpoints/` | Model checkpoints and integrity verification |
 | `notebooks/` | Google Colab workflow |
 | `reported_results/` | Recorded experimental results |
-| `assets/` | Model architecture figure |
+| `assets/` | Architecture figure |
 | `docs/` | Reproducibility documentation |
-| `tests/` | Source integrity and consistency checks |
+| `tests/` | Source integrity and consistency tests |
 
 ## Dataset
 
-The BioGeoDiff generative dataset was constructed using protein sequence, structural, and available biological annotations. Homology-aware partitioning was employed to reduce sequence redundancy between training, validation, and testing subsets.
+The BioGeoDiff dataset integrates protein sequences, structural information, and available biological annotations. Homology-aware partitioning was employed to reduce sequence redundancy and prevent cluster overlap between training, validation, and testing subsets.
 
 | Dataset | Number of proteins |
 |---|---:|
@@ -79,17 +79,17 @@ The original dataset files and associated structural annotations are required to
 
 BioGeoDiff was developed using Python and PyTorch with GPU acceleration. Google Colab or a CUDA-compatible computing environment is recommended.
 
-Install the required Python packages:
+Install the required dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Principal dependencies include:
+### Principal Dependencies
 
 - PyTorch
-- fair-esm
 - PyTorch Geometric
+- fair-esm
 - Transformers
 - NumPy
 - Pandas
@@ -100,11 +100,11 @@ Principal dependencies include:
 - Seaborn
 - UMAP
 
-Additional structural analysis requires the appropriate installation of MMseqs2, DSSP, CCTBX, and TM-align.
+Additional structural analysis tools include MMseqs2, DSSP, CCTBX, and TM-align.
 
 ## Configuration
 
-Set the experiment root to the directory containing the original datasets, checkpoints, and experimental outputs.
+Configure the experiment root to point to the directory containing the original datasets, checkpoints, and experimental outputs.
 
 ```bash
 export BIOGEODIFF_ROOT="/path/to/BioGeoDiff_Revision"
@@ -124,51 +124,59 @@ python run.py check --deep
 
 ## Model Checkpoints
 
-The `checkpoints/` directory is reserved for the trained integrated model and its required initialization weights.
+The `checkpoints/` directory contains instructions for organizing the trained BioGeoDiff model and its required initialization weights.
 
 | Checkpoint | Description |
 |---|---|
 | `integrated_model.pt` | Selected trained BioGeoDiff model |
-| `geometry_initializer.pt` | Geometry branch initialization |
-| `inverse_folding_decoder.pt` | Fine-tuned inverse-folding decoder |
+| `geometry_initializer.pt` | Geometry branch initialization weights |
+| `inverse_folding_decoder.pt` | Fine-tuned inverse-folding decoder weights |
 
-The original trained weights can be collected using:
+Collect the original trained weights:
 
 ```bash
 python run.py collect-checkpoints
 ```
 
-To restore the checkpoints into the experiment directory:
+Restore checkpoints into the experiment directory:
 
 ```bash
 python run.py restore-checkpoints
 ```
 
-The checkpoint management utility verifies file integrity using SHA-256 checksums.
+Checkpoint integrity is verified using SHA-256 checksums.
 
-Model weights are distributed separately from the source code when available.
+The actual trained weights must be obtained separately from the source code.
 
 ## Model Training
 
-Train the integrated BioGeoDiff framework using:
+Train the integrated BioGeoDiff framework:
 
 ```bash
 python run.py train --confirm-training
 ```
 
-The original integrated training protocol consists of five epochs with validation-based checkpoint selection. Training combines sequence prediction, coordinate velocity estimation, local geometric constraints, backbone reconstruction, and residual logit fusion.
+The original integrated training protocol consists of five epochs with validation-based checkpoint selection.
 
-A separate experiment directory is recommended when retraining to preserve the original reported checkpoint.
+The training objective combines:
+
+- Amino acid sequence prediction
+- Coordinate velocity estimation
+- Local geometric constraints
+- Backbone reconstruction
+- Residual logit fusion
+
+A separate experiment directory is recommended for retraining to preserve the original reported checkpoint.
 
 ## Model Evaluation
 
-Evaluate the selected trained checkpoint:
+Evaluate the selected trained BioGeoDiff checkpoint:
 
 ```bash
 python run.py test
 ```
 
-Perform paired inference-based component analysis:
+Perform inference-based component analysis:
 
 ```bash
 python run.py ablation
@@ -198,88 +206,153 @@ Perform geometric refinement:
 python run.py refine
 ```
 
-Predict structures from the generated sequences using ESMFold:
+Predict structures from generated sequences using ESMFold:
 
 ```bash
 python run.py fold
 ```
 
-The generated structures can subsequently be assessed using backbone geometry, secondary structure composition, structural similarity, and sequence-derived biophysical descriptors.
+Generated proteins can subsequently be evaluated using structural, geometric, sequence-derived, and biophysical descriptors.
 
 ## Experimental Results
 
-The following results were obtained using the original selected integrated model checkpoint.
+The following results were obtained using the original selected integrated BioGeoDiff model checkpoint.
 
-| Model | Backbone input | Sequence recovery (%) | Perplexity |
+| Model | Backbone Input | Sequence Recovery (%) | Perplexity |
 |---|---|---:|---:|
-| ESM-IF1 | Native | 46.569 | 5.490 |
 | Geometry branch | Native | 14.755 | 15.645 |
 | BioGeoDiff | Native | 46.514 | 5.519 |
 | ESM-IF1 | Reconstructed | 32.540 | 9.049 |
 | BioGeoDiff | Reconstructed | **33.533** | **8.569** |
 
-BioGeoDiff improves sequence recovery and reduces perplexity relative to ESM-IF1 under the reconstructed-backbone protocol. Native-backbone performance remains comparable to the pretrained inverse-folding reference.
+BioGeoDiff demonstrates improved sequence recovery and reduced perplexity under the reconstructed-backbone protocol through the integration of geometric representations and pretrained inverse-folding information.
 
-The decoder-based evaluation uses teacher forcing. These results represent inverse-folding performance rather than unconditional generation accuracy.
+The decoder-based evaluation employs teacher forcing. These results therefore represent inverse-folding performance rather than unconditional generation accuracy.
 
-Additional numerical results are available in the [`reported_results/`](reported_results/) directory.
+Additional experimental results and complete protocol-level comparisons are available in the [`reported_results/`](reported_results/) directory.
 
-## Structural and Biophysical Assessment
+## Structural Validation
 
-BioGeoDiff includes computational analysis utilities for:
+BioGeoDiff incorporates multiple structural assessment approaches to characterize generated protein backbones.
 
-- Amino acid composition
-- Sequence complexity and entropy
-- Molecular weight
-- Isoelectric point
-- Hydropathicity and aromaticity
-- Instability index
-- Secondary structure composition
+These include:
+
 - Consecutive Cα distances
+- Peptide bond geometry
 - Radius of gyration
 - Structural compactness
-- Contact maps and residue distance distributions
+- Nonlocal residue contacts
+- Secondary structure composition
 - Ramachandran analysis
-- Structural agreement
-- Predicted solubility and toxicity
-- PCA, t-SNE, and UMAP visualization
+- Root mean square deviation
+- TM-score
+- Global distance test
+- Residue-level structural deviation
+- Contact map agreement
+- Pairwise distance distributions
+- Independent ESMFold structure prediction
 
-The unconditional generation experiment produced 100 unique protein sequences. These analyses characterize the generated proteins and identify remaining limitations in structural quality.
+Raw generated, geometrically refined, and independently refolded structures are evaluated separately.
+
+## Biophysical and Biological Property Analysis
+
+BioGeoDiff includes computational utilities for characterizing protein sequence properties and predicted biological characteristics.
+
+### Sequence and Physicochemical Properties
+
+- Amino acid composition
+- Dipeptide composition
+- Molecular weight
+- Isoelectric point
+- Hydropathicity
+- Aromaticity
+- Instability index
+- Sequence entropy
+- Hydrophobic fraction
+- Charge at physiological pH
+
+### Biological Property Prediction
+
+- Predicted solubility
+- Predicted toxicity
+- Subcellular localization
+- Membrane association
+
+These outputs represent computational property estimates rather than experimentally confirmed biological characteristics.
+
+## Sequence and Structural Diversity
+
+The unconditional generation experiment produced 100 unique protein sequences.
+
+The diversity analysis includes:
+
+- Amino acid composition comparison
+- Sequence complexity
+- Exact sequence novelty
+- Physicochemical feature distributions
+- Structural descriptor distributions
+- Principal component analysis
+- t-distributed stochastic neighbor embedding
+- Uniform manifold approximation and projection
 
 ## Google Colab
 
-A Google Colab workflow is provided in:
+A Google Colab workflow is available in:
 
 [`notebooks/BioGeoDiff_Integrated_Colab.ipynb`](notebooks/BioGeoDiff_Integrated_Colab.ipynb)
 
-The notebook provides configuration, dependency installation, checkpoint verification, model evaluation, and generation commands.
+The notebook includes:
+
+- Environment configuration
+- Dependency installation
+- Dataset verification
+- Checkpoint collection and validation
+- Model evaluation
+- Protein generation
+- Structural refinement
+- Independent structure prediction
 
 ## Reproducibility
 
-Detailed instructions are available in:
+Detailed reproducibility instructions are available in:
 
 [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)
 
-Reproduction requires the authentic dataset, trained checkpoints, and stage-specific experimental inputs. The final Ramachandran validation scripts must also be retrieved from the original experiment directory.
+The repository preserves the original integrated architecture, training objective, evaluation protocols, and recorded experimental results.
 
-The provided source code has passed seven static integrity tests covering Python syntax, model component consistency, source checksums, checkpoint metadata, and reported results. Complete GPU execution has not been independently repeated for this repository release.
+Reproduction requires the authentic dataset, trained checkpoints, and associated experimental inputs. The final Ramachandran validation scripts must also be retrieved from the original experiment directory.
 
-## Limitations
+Run the source integrity tests:
 
-BioGeoDiff is a computational research framework. Improvements in local backbone geometry do not necessarily establish global folding accuracy or biological function.
+```bash
+python -m unittest discover -s tests -v
+```
 
-Predicted biophysical and biological properties should not be interpreted as experimental validation. Additional structural optimization, standardized comparative benchmarking, and experimental characterization remain important directions for future investigation.
+The distributed source code has passed seven static integrity tests. Full GPU execution has not been independently repeated for this repository release.
+
+## Limitations and Future Directions
+
+BioGeoDiff provides a computational framework for geometry-aware protein sequence and backbone modeling.
+
+Although geometric refinement improves local backbone quality, further optimization of global folding consistency and stereochemical accuracy remains necessary.
+
+Future research directions include:
+
+- Larger and more diverse structural training datasets
+- Improved geometric constraints during diffusion
+- Enhanced sequence–structure consistency
+- Improved biological conditioning
+- Independent comparative benchmarking
+- Experimental validation of generated proteins
 
 ## Citation
 
-If you use BioGeoDiff in your research, please cite the associated manuscript.
-
-Final bibliographic information will be provided upon publication.
+If you use BioGeoDiff in your research, please cite the associated manuscript and acknowledge this repository.
 
 ## License
 
-The repository license will be specified following author approval. Third-party datasets, pretrained models, and software remain subject to their respective licenses.
+Third-party datasets, pretrained models, and software remain subject to their respective licenses. The BioGeoDiff repository license is subject to author approval.
 
 ## Acknowledgments
 
-BioGeoDiff incorporates computational methods and publicly available resources developed by the protein modeling and structural bioinformatics research communities, including ESM, UniProt, AlphaFold, MMseqs2, and associated structural analysis tools.
+BioGeoDiff builds upon computational methods and publicly available resources developed by the protein modeling and structural bioinformatics research communities, including ESM, UniProt, AlphaFold, MMseqs2, and associated structural analysis tools.
