@@ -1,0 +1,25 @@
+# Use the CUDA-enabled torch build provided by Google Colab.
+# This is a dependency specification, not a verified historical lockfile.
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+biopython
+fair-esm==2.0.0
+biotite
+torch-geometric
+transformers==4.48.3
+accelerate
+huggingface-hub
+matplotlib
+seaborn
+umap-learn
+tqdm
+requests
+beautifulsoup4
+ipython
+
+statsmodels
+tmtools
+safetensors
