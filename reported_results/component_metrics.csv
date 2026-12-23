@@ -1,0 +1,5 @@
+protocol,accuracy,accuracy_ci_low,accuracy_ci_high,perplexity,ppl_ci_low,ppl_ci_high
+geo_native,0.147546,0.14565,0.1496,15.645283,15.569796,15.721817
+integrated_native,0.465141,0.457338,0.473262,5.519456,5.370193,5.665821
+esm_reconstructed,0.325403,0.319429,0.331479,9.048904,8.857409,9.238228
+integrated_reconstructed,0.335329,0.329389,0.341512,8.569026,8.393156,8.740014
